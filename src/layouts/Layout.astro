@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/logo-192.png';
+import { certifications } from '../data/certifications';
 import { profile } from '../data/profile';
 import type { Lang } from '../i18n/utils';
 import manropeLatinUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
@@ -116,19 +117,10 @@ const personSchema = {
     },
   },
   hasCredential: [
-    {
+    ...certifications.map((cert) => ({
       '@type': 'EducationalOccupationalCredential',
-      name: 'Microsoft Certified: Power Platform Developer Associate (PL-400)',
-      description:
-        lang === 'en'
-          ? 'Earned 2024, expired 05/2026. Earned 6 May 2024. Renewal assessment passed December 2024. Expired 7 May 2026. Credential ID B86BA4FDF064E24.'
-          : 'Đạt năm 2024, hết hạn 05/2026. Đạt ngày 6 tháng 5 năm 2024. Đã vượt bài đánh giá gia hạn vào tháng 12 năm 2024. Hết hạn ngày 7 tháng 5 năm 2026. Mã chứng chỉ B86BA4FDF064E24.',
-      identifier: 'B86BA4FDF064E24',
-      recognizedBy: {
-        '@type': 'Organization',
-        name: 'Microsoft',
-      },
-    },
+      name: cert.name,
+    })),
     {
       '@type': 'EducationalOccupationalCredential',
       name: 'IELTS 6.5 (IDP)',
