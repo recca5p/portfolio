@@ -25,7 +25,6 @@ const t = useTranslations(lang);
         <dl>
           {certifications.map((cert) => (
             <div>
-              <dt class="cert-year">{cert.earnedYear}</dt>
               <dd>
                 <a
                   class="cert-link"
@@ -115,14 +114,6 @@ const t = useTranslations(lang);
   .credentials dt {
     color: var(--muted);
     font-size: var(--font-small);
-  }
-
-  .credentials .cert-year {
-    color: var(--accent-strong);
-    font-family: var(--font-mono);
-    font-size: var(--font-meta);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
   }
 
   .cert-link {
